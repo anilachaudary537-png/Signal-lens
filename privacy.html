@@ -1,0 +1,121 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://api.binance.com https://api.binance.us https://api.openai.com https://openrouter.ai; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <title>Privacy policy — SignalLens</title>
+  <meta name="description" content="How SignalLens handles your data: local-first storage, no account, no analytics, and clear disclosure of the few third-party requests the app can make." />
+  <meta name="robots" content="index,follow" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#070b10" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261121-1" />
+  <script src="assets/js/boot.js"></script>
+</head>
+<body class="landing-body legal-body">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="SignalLens home">
+        <span class="brand-mark">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M10 18.5V12M10 10v-1.5M10 21v1" />
+            <rect x="7" y="12" width="6" height="6" rx="1.5" />
+            <path d="M22 20V11M22 9V7.5M22 23v1.5" />
+            <rect x="19" y="9.5" width="6" height="8.5" rx="1.5" />
+          </svg>
+        </span>
+        <span class="brand-name">Signal<span>Lens</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Legal navigation">
+        <a href="index.html">Home</a>
+        <a href="terms.html">Terms</a>
+        <a href="risk.html">Risk</a>
+        <a href="app.html#overview" class="btn btn-primary btn-sm">Open workspace</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="legal-main">
+    <div class="container">
+      <article class="legal-card">
+        <a class="legal-back" href="index.html">← Back to SignalLens</a>
+        <h1>Privacy policy</h1>
+        <p class="legal-updated">Last updated: 21 November 2026</p>
+
+        <div class="legal-callout">
+          <p><strong>Short version:</strong> SignalLens is a local-first static app. There is no SignalLens account, no analytics, no advertising, and no server-side journal. Your signals, notes, screenshots, and settings stay in this browser unless you export them or explicitly enable an optional third-party integration.</p>
+        </div>
+
+        <h2>1. Who this policy covers</h2>
+        <p>This policy describes how the SignalLens web app (“SignalLens”, “the app”) handles information when you open the landing page or workspace. The app can be served locally with the included Python server or hosted on a static host such as GitHub Pages or Netlify.</p>
+
+        <h2>2. Information stored on your device</h2>
+        <p>The workspace uses browser storage. It does not send this content to a SignalLens server. Depending on how you use the app, the following may be stored:</p>
+        <ul>
+          <li>Signal records reconstructed from screenshots, including plan levels, rationale, and an optional compressed screenshot.</li>
+          <li>Journal notes, outcomes, R-multiples, and performance history.</li>
+          <li>Settings such as display name, balance, risk percentage, default symbol, theme, and optional AI provider configuration.</li>
+          <li>Live-alert watchlists, baselines, and alert history.</li>
+          <li>An optional AI API key. By default it is kept in <code>sessionStorage</code> and disappears when the tab closes. If you opt in to “Remember key on this device,” it is kept in <code>localStorage</code> until you clear it or delete all app data.</li>
+        </ul>
+        <p>Browser storage is scoped to the scheme, host, and port. A workspace opened at <code>http://127.0.0.1:4321</code> is separate from one opened at a hosted URL, and both are separate from <code>file://</code>.</p>
+
+        <h2>3. Information sent over the network</h2>
+        <p>The app makes network requests only for the features described below.</p>
+        <h3>Market data</h3>
+        <p>When you use Live signals or live alerts, the selected market symbol, timeframe, and candle range are sent to a market-data source. Depending on deployment this is:</p>
+        <ul>
+          <li>a same-origin proxy endpoint served by Netlify Functions or the local <code>serve.py</code> server, which forwards the request to Binance or Yahoo Finance;</li>
+          <li>or, if the proxy is unavailable, the public Binance or Binance.US API directly.</li>
+        </ul>
+        <p>These requests do not include screenshots, journal records, notes, settings, or API keys. The upstream providers receive standard request metadata such as your IP address and user agent under their own privacy policies.</p>
+        <h3>Optional AI review</h3>
+        <p>AI review is off by default. If you enable it, add a key, and click review, the app sends the stored chart screenshot, a compact engine summary, and your prompt to the provider you configured. The provider may be OpenAI, OpenRouter, or a custom OpenAI-compatible host that you explicitly confirm. That provider processes the request under its own terms and privacy policy. Do not enable AI review for charts or notes you are not permitted to share.</p>
+        <h3>Hosting logs</h3>
+        <p>If you access a hosted deployment, the hosting provider may keep standard access logs (IP address, timestamp, requested path, user agent) for security and operations. SignalLens does not add analytics scripts, tracking pixels, or advertising SDKs.</p>
+
+        <h2>4. Cookies and similar technologies</h2>
+        <p>The app does not set cookies. It uses <code>localStorage</code> and <code>sessionStorage</code> for the functionality described above. No consent banner is shown because no non-essential tracking is performed. If that changes, this policy and the consent flow will be updated first.</p>
+
+        <h2>5. Your controls</h2>
+        <ul>
+          <li><strong>Export:</strong> Settings → Export workspace backup downloads a JSON file. API keys are excluded from exports.</li>
+          <li><strong>Delete:</strong> Settings → Delete all my data clears SignalLens-owned <code>localStorage</code> keys and app <code>sessionStorage</code> keys, then resets the workspace.</li>
+          <li><strong>Clear the key:</strong> Settings → Clear saved key removes the AI key from session and local storage.</li>
+          <li><strong>Browser controls:</strong> You can clear site data at any time through your browser settings. Blocking storage makes the app run in memory for the current tab and may prevent saving.</li>
+        </ul>
+
+        <h2>6. Children</h2>
+        <p>The app is intended for adults who are legally able to make their own trading decisions. It is not directed to children under 16, and we do not knowingly collect information from them.</p>
+
+        <h2>7. Security</h2>
+        <p>The app uses a strict Content Security Policy, escapes stored and imported text before rendering, validates imports, and keeps the AI key out of exports. No browser-based app can guarantee absolute security. Use a dedicated provider key with a spending limit, keep your browser and operating system updated, and avoid using the app on a shared profile if you choose to remember a key.</p>
+
+        <h2>8. International users</h2>
+        <p>Because the app is local-first, most data never leaves your device. If you enable a third-party AI or market-data request, that provider may process data in another country under its own safeguards. You are responsible for complying with local data-protection and trading laws.</p>
+
+        <h2>9. Changes</h2>
+        <p>This policy may be updated when the app changes. The “Last updated” date will change, and material changes will be described in the project release notes.</p>
+
+        <h2>10. Contact</h2>
+        <p>This is an independent project without a company contact desk. For privacy questions, open an issue in the repository where you obtained the app, or contact the person who deployed this instance.</p>
+
+        <nav class="legal-nav" aria-label="Related documents">
+          <a href="terms.html">Terms of service</a>
+          <a href="risk.html">Risk disclosure</a>
+          <a href="app.html#settings">Open privacy controls</a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <span>© 2026 SignalLens. Local-first workspace.</span>
+      <span class="footer-disclaimer">Technical analysis, not financial advice. Trading involves substantial risk of loss.</span>
+    </div>
+  </footer>
+</body>
+</html>

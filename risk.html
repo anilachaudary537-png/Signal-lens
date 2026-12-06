@@ -1,0 +1,106 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://api.binance.com https://api.binance.us https://api.openai.com https://openrouter.ai; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <title>Risk disclosure — SignalLens</title>
+  <meta name="description" content="The specific risks and limitations of using screenshot-based chart analysis, live market rules, and manual outcome tracking." />
+  <meta name="robots" content="index,follow" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#070b10" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261121-1" />
+  <script src="assets/js/boot.js"></script>
+</head>
+<body class="landing-body legal-body">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="SignalLens home">
+        <span class="brand-mark">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M10 18.5V12M10 10v-1.5M10 21v1" />
+            <rect x="7" y="12" width="6" height="6" rx="1.5" />
+            <path d="M22 20V11M22 9V7.5M22 23v1.5" />
+            <rect x="19" y="9.5" width="6" height="8.5" rx="1.5" />
+          </svg>
+        </span>
+        <span class="brand-name">Signal<span>Lens</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Legal navigation">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="app.html#overview" class="btn btn-primary btn-sm">Open workspace</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="legal-main">
+    <div class="container">
+      <article class="legal-card">
+        <a class="legal-back" href="index.html">← Back to SignalLens</a>
+        <h1>Risk disclosure</h1>
+        <p class="legal-updated">Last updated: 21 November 2026</p>
+
+        <div class="legal-callout">
+          <p><strong>You can lose money.</strong> SignalLens is decision-support software, not a prediction engine. No signal, confidence score, or historical agreement figure is a guarantee. Never risk money you cannot afford to lose.</p>
+        </div>
+
+        <h2>1. Market risk</h2>
+        <p>Prices can gap, reverse, or become illiquid without warning. Leverage magnifies losses. Stops can slip. News, central-bank decisions, earnings, and geopolitical events can invalidate any technical setup. A plan that looks sound on a chart can still lose.</p>
+
+        <h2>2. Screenshot reconstruction is approximate</h2>
+        <ul>
+          <li>The price axis is inferred from pixels. Unless you enter a last price to calibrate it, levels are shown in normalized units.</li>
+          <li>Wicks, bodies, volume, and overlays can be misread on compressed, dark, overlapping, or heavily annotated charts.</li>
+          <li>The reconstruction is a model of the image, not the exchange's official OHLCV data. Verify every candle on your platform.</li>
+        </ul>
+
+        <h2>3. Live data is third-party and can fail</h2>
+        <ul>
+          <li>Crypto candles come from Binance spot endpoints, directly or through a same-origin proxy.</li>
+          <li>Forex and metals candles come from CME/COMEX/NYMEX continuous futures through Yahoo Finance and the local or Netlify proxy. They are futures, not spot; basis and contract rolls can create gaps.</li>
+          <li>Rate limits, regional blocks, outages, and stale caches can delay or change a result. The app shows the candle timestamp and can fall back to a recent stale cache, but freshness is not guaranteed.</li>
+          <li>The last closed candle is used for rules. The live price can already be different.</li>
+        </ul>
+
+        <h2>4. Rules are mechanical</h2>
+        <p>A BUY or SELL verdict means the current closed candle satisfies a fixed rule set (for example, price versus moving averages, RSI, and volume). It does not mean price will follow through. The confluence engine is a second opinion with its own blind spots. WAIT is a deliberate no-trade outcome, not a missing signal.</p>
+
+        <h2>5. Confidence and probability are estimates</h2>
+        <p>Confidence, probability, and historical agreement are derived from indicator agreement and a small reconstructed sample. They are ranking aids, not calibrated odds. Small samples are noisy. A high score can still lose; a low score can still win.</p>
+
+        <h2>6. Alerts are reminders, not execution</h2>
+        <p>Live alerts run only while the tab is open. Browser throttling, sleep, network latency, and polling intervals can delay or suppress a notification. Never rely on an alert as the sole trigger for an order. Use broker-side orders and your own monitoring.</p>
+
+        <h2>7. Optional AI review</h2>
+        <p>AI review can misread an image, hallucinate levels, or misunderstand context. It is off by default. When enabled, it sends the screenshot and a summary to a third-party provider. Review its output critically and never treat it as a substitute for your own analysis.</p>
+
+        <h2>8. Journal statistics are self-reported</h2>
+        <p>Performance figures are based on outcomes you mark manually and on planned R-multiples, not broker fills. Slippage, fees, partial fills, and position management are not modelled. Sample signals are excluded by default and are illustrative only.</p>
+
+        <h2>9. No fiduciary relationship</h2>
+        <p>SignalLens is not your adviser, broker, or fiduciary. It does not know your financial situation, tax position, or risk tolerance. Seek licensed professional advice where appropriate.</p>
+
+        <h2>10. Operational and data-loss risk</h2>
+        <p>Browser storage can be cleared by you, by browser cleanup, by privacy settings, or by storage pressure. Export backups regularly. A hosted origin and a local origin have separate storage. The app is not a system of record for your trading business.</p>
+
+        <nav class="legal-nav" aria-label="Related documents">
+          <a href="terms.html">Terms of service</a>
+          <a href="privacy.html">Privacy policy</a>
+          <a href="app.html#analyze">Open workspace</a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <span>© 2026 SignalLens. Local-first workspace.</span>
+      <span class="footer-disclaimer">Technical analysis, not financial advice. Trading involves substantial risk of loss.</span>
+    </div>
+  </footer>
+</body>
+</html>

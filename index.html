@@ -1,0 +1,791 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://api.binance.com https://api.binance.us https://api.openai.com https://openrouter.ai; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <title>SignalLens — chart analysis and trade journal</title>
+  <meta name="description" content="Turn a candlestick chart screenshot into a structured, risk-defined trade plan. Local chart analysis, a live market rule check, and an honest trading journal." />
+  <meta name="robots" content="index,follow" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#070b10" />
+  <meta property="og:title" content="SignalLens — chart analysis and trade journal" />
+  <meta property="og:description" content="Upload a chart screenshot. Get an UP, DOWN, or WAIT call with entry timing, risk levels, and the reasoning behind it." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SignalLens" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="SignalLens — chart analysis and trade journal" />
+  <meta name="twitter:description" content="Local chart analysis, a live market rule check, and a trading journal that tracks outcomes honestly." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261121-1" />
+  <script src="assets/js/boot.js"></script>
+</head>
+<body class="landing-body">
+
+<svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M19 16.5 19.8 19l2.5.8-2.5.8L19 23l-.8-2.4-2.5-.8 2.5-.8L19 16.5Z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4m0 16h16"/><path d="M8 16V9m4 7V6m4 10v-4m4 4V8"/></symbol>
+  <symbol id="i-candles" viewBox="0 0 24 24"><path d="M7 4v3m0 10v3M7 7h.01M7 17h.01" stroke-width="2.4"/><rect x="4.6" y="7" width="4.8" height="10" rx="1"/><path d="M17 3v2m0 11v5M17 5h.01" stroke-width="2.4"/><rect x="14.6" y="5" width="4.8" height="11" rx="1"/></symbol>
+  <symbol id="i-brain" viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0-3 3v.2a3 3 0 0 0-2 2.8c0 .9.4 1.7 1 2.3a3 3 0 0 0 1 5.4V18a3 3 0 0 0 5 2.2V4.9A3 3 0 0 0 9 4Z"/><path d="M15 4a3 3 0 0 1 3 3v.2a3 3 0 0 1 2 2.8c0 .9-.4 1.7-1 2.3a3 3 0 0 1-1 5.4V18a3 3 0 0 1-5 2.2"/><path d="M7 8.5h1M16 8.5h1M8 14h2M14 14h2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.5 3 7.6 7.5 9.5 4.5-1.9 7.5-5 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21V5.5Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/><path d="M8 7h8M8 11h5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 6.5"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L10 22l9.5-11.5H13L13 2Z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.6 3.8 9S14.5 18.5 12 21c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+  <symbol id="i-trending" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/><path d="M7 12h10"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/></symbol>
+</svg>
+
+<div class="announce">
+  <div class="container announce-inner">
+    <span class="announce-dot"></span>
+    <span>New — multi-confluence engine now reads 14 candlestick formations</span>
+    <a href="app.html#analyze">Try it free <svg class="i"><use href="#i-arrow"/></svg></a>
+  </div>
+</div>
+
+<header class="site-header" id="siteHeader">
+  <div class="container nav-inner">
+    <a href="index.html" class="brand" aria-label="SignalLens home">
+      <span class="brand-mark">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M10 18.5V12M10 10v-1.5M10 21v1" />
+          <rect x="7" y="12" width="6" height="6" rx="1.5" />
+          <path d="M22 20V11M22 9V7.5M22 23v1.5" />
+          <rect x="19" y="9.5" width="6" height="8.5" rx="1.5" />
+        </svg>
+      </span>
+      <span class="brand-name">Signal<span>Lens</span></span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#demo">Live demo</a>
+      <a href="#access">Access</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="Toggle color theme">
+        <svg class="i icon-sun"><use href="#i-sun"/></svg>
+        <svg class="i icon-moon"><use href="#i-moon"/></svg>
+      </button>
+      <a href="app.html#overview" class="btn btn-ghost btn-sm nav-login">Open workspace</a>
+      <a href="app.html#analyze" class="btn btn-primary btn-sm">Analyze a chart <svg class="i"><use href="#i-arrow"/></svg></a>
+      <button class="icon-btn nav-burger" type="button" id="navBurger" aria-label="Open menu" aria-expanded="false">
+        <svg class="i"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+    <a href="#demo">Live demo</a>
+    <a href="#access">Access</a>
+    <a href="#faq">FAQ</a>
+    <div class="mobile-menu-actions">
+      <a href="app.html#overview" class="btn btn-ghost">Open workspace</a>
+      <a href="app.html#analyze" class="btn btn-primary">Analyze a chart</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ───────────────────────── HERO ───────────────────────── -->
+  <section class="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-orb hero-orb-a"></div>
+    <div class="hero-orb hero-orb-b"></div>
+
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <a class="pill reveal" href="#demo">
+          <span class="pill-dot"></span>
+          AI chart intelligence
+          <span class="pill-sep"></span>
+          <span class="pill-muted">vision engine v2</span>
+          <svg class="i"><use href="#i-arrow-up-right"/></svg>
+        </a>
+
+        <h1 class="hero-title reveal reveal-delay-1">
+          Turn any chart screenshot into a <span class="text-gradient">clear trade plan.</span>
+        </h1>
+
+        <p class="hero-sub reveal reveal-delay-2">
+          SignalLens reads candlestick structure, market patterns, and momentum from a single image — then hands you a direction, entry window, stop-loss, target, and position size. In seconds.
+        </p>
+
+        <div class="hero-cta reveal reveal-delay-3">
+          <a href="app.html#analyze" class="btn btn-primary btn-lg">
+            Analyze your chart free
+            <svg class="i"><use href="#i-arrow"/></svg>
+          </a>
+          <a href="#demo" class="btn btn-glass btn-lg">
+            <span class="play-dot"><svg class="i"><use href="#i-play"/></svg></span>
+            Watch it work
+          </a>
+        </div>
+
+        <div class="hero-trust reveal reveal-delay-4">
+          <span><svg class="i"><use href="#i-check"/></svg> No card required</span>
+          <span><svg class="i"><use href="#i-check"/></svg> MT5 &amp; TradingView ready</span>
+          <span><svg class="i"><use href="#i-check"/></svg> Analyzed in your browser</span>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal reveal-delay-2">
+        <div class="hero-glow"></div>
+        <div class="app-mock">
+          <div class="mock-top">
+            <div class="mock-brand">
+              <span class="brand-mark brand-mark-sm">
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                  <path d="M10 18.5V12M10 10v-1.5M10 21v1" />
+                  <rect x="7" y="12" width="6" height="6" rx="1.5" />
+                  <path d="M22 20V11M22 9V7.5M22 23v1.5" />
+                  <rect x="19" y="9.5" width="6" height="8.5" rx="1.5" />
+                </svg>
+              </span>
+              <span>SignalLens</span>
+            </div>
+            <span class="mock-status"><span class="status-dot"></span> Engine online</span>
+          </div>
+
+          <div class="mock-body">
+            <aside class="mock-side" aria-hidden="true">
+              <span class="mock-side-item active"><svg class="i"><use href="#i-chart"/></svg></span>
+              <span class="mock-side-item"><svg class="i"><use href="#i-scan"/></svg></span>
+              <span class="mock-side-item"><svg class="i"><use href="#i-candles"/></svg></span>
+              <span class="mock-side-item"><svg class="i"><use href="#i-book"/></svg></span>
+              <span class="mock-side-spacer"></span>
+              <span class="mock-side-avatar">AK</span>
+            </aside>
+
+            <div class="mock-main">
+              <div class="mock-head">
+                <div>
+                  <div class="micro-label">ANALYSIS · EURUSD · 15M</div>
+                  <h3>Latest signal</h3>
+                </div>
+                <div class="mock-head-right">
+                  <span class="mock-generated">Just now</span>
+                  <span class="badge badge-up badge-lg"><svg class="i"><use href="#i-trending"/></svg> UP</span>
+                </div>
+              </div>
+
+              <div class="mock-chart-card">
+                <div class="mock-chart-top">
+                  <div class="mock-price">
+                    <strong>1.08642</strong>
+                    <span class="change-up">+0.42%</span>
+                  </div>
+                  <div class="mock-tf-group">
+                    <span>1H</span><span>4H</span><span class="active">15M</span>
+                  </div>
+                </div>
+                <div class="mock-chart">
+                  <canvas id="heroChart" aria-label="Example candlestick chart"></canvas>
+                  <div class="chart-float chart-float-a">
+                    <span class="float-icon up"><svg class="i"><use href="#i-candles"/></svg></span>
+                    <div><strong>Bullish engulfing</strong><span>at support · 14:15</span></div>
+                  </div>
+                  <div class="chart-float chart-float-b">
+                    <span class="float-icon"><svg class="i"><use href="#i-sparkle"/></svg></span>
+                    <div><strong>87%</strong><span>model confidence</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mock-metrics">
+                <div class="mock-metric">
+                  <span>Confidence</span>
+                  <strong>87<span>%</span></strong>
+                  <div class="meter"><i data-meter-v="87"></i></div>
+                </div>
+                <div class="mock-metric">
+                  <span>Entry window</span>
+                  <strong>14:45</strong>
+                  <small>closes 16:15</small>
+                </div>
+                <div class="mock-metric">
+                  <span>Risk / reward</span>
+                  <strong>1 : 2.4</strong>
+                  <small>risk 1.0%</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="float-card float-card-a">
+          <span class="float-card-icon up"><svg class="i"><use href="#i-check"/></svg></span>
+          <div><strong>Signal ready</strong><span>Entry 14:45 · Close 16:15</span></div>
+        </div>
+        <div class="float-card float-card-b">
+          <div class="float-mini-ring"><span>87</span></div>
+          <div><strong>Confluence</strong><span>6 factors aligned</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="logo-strip reveal">
+        <span class="logo-strip-label">Built for screenshots from</span>
+        <div class="logo-strip-items">
+          <span>TradingView</span>
+          <span>MetaTrader 5</span>
+          <span>cTrader</span>
+          <span>Binance</span>
+          <span>Bybit</span>
+          <span>Thinkorswim</span>
+        </div>
+        <span class="logo-strip-note">Screenshots only, no account access</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── HOW IT WORKS ───────────────────────── -->
+  <section class="section how-section" id="how">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-eyebrow reveal"><span></span> How it works</div>
+        <h2 class="section-title reveal">From screenshot to trade plan<br class="br-lg" /> in <span class="text-gradient">three steps.</span></h2>
+        <p class="section-sub reveal">No indicators to configure. No hours of screen time. Just the chart you're already looking at.</p>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-card reveal">
+          <div class="step-top">
+            <span class="step-number">01</span>
+            <span class="step-icon"><svg class="i"><use href="#i-upload"/></svg></span>
+          </div>
+          <h3>Drop your chart</h3>
+          <p>Upload a PNG or JPG from TradingView, MT5, or any platform. Drag it in, paste it from your clipboard, or browse your files.</p>
+          <div class="step-visual step-visual-upload">
+            <div class="mini-dropzone">
+              <svg class="i"><use href="#i-upload"/></svg>
+              <div><strong>chart-eurusd.png</strong><span>Ready to analyze</span></div>
+              <span class="mini-check"><svg class="i"><use href="#i-check"/></svg></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="step-card reveal reveal-delay-1">
+          <div class="step-top">
+            <span class="step-number">02</span>
+            <span class="step-icon"><svg class="i"><use href="#i-brain"/></svg></span>
+          </div>
+          <h3>The engine reads it</h3>
+          <p>Candle bodies, wicks, swing structure, trend, volatility, and momentum are extracted and cross-checked for confluence.</p>
+          <div class="step-visual step-visual-scan">
+            <div class="mini-scan">
+              <span class="mini-candle up" data-height-v="34"></span>
+              <span class="mini-candle down" data-height-v="52"></span>
+              <span class="mini-candle up" data-height-v="42"></span>
+              <span class="mini-candle up" data-height-v="68"></span>
+              <span class="mini-candle down" data-height-v="55"></span>
+              <span class="mini-candle up" data-height-v="78"></span>
+              <span class="scan-beam"></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="step-card reveal reveal-delay-2">
+          <div class="step-top">
+            <span class="step-number">03</span>
+            <span class="step-icon"><svg class="i"><use href="#i-target"/></svg></span>
+          </div>
+          <h3>Get the full plan</h3>
+          <p>Direction, confidence, entry and close windows, stop-loss, take-profit, R:R, and position size — with every reason shown.</p>
+          <div class="step-visual step-visual-plan">
+            <div class="mini-plan">
+              <div class="mini-plan-row"><span class="mini-badge up">UP</span><strong>87% confidence</strong></div>
+              <div class="mini-plan-bar"><i></i></div>
+              <div class="mini-plan-meta"><span>Entry 14:45</span><span>Close 16:15</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── FEATURES BENTO ───────────────────────── -->
+  <section class="section features-section" id="features">
+    <div class="container">
+      <div class="section-head split-head">
+        <div>
+          <div class="section-eyebrow reveal"><span></span> The engine</div>
+          <h2 class="section-title reveal">Everything you need to<br class="br-lg" /> read the <span class="text-gradient">next move.</span></h2>
+        </div>
+        <p class="section-sub reveal">A complete analysis stack built around one question: is this chart offering a trade worth taking?</p>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento-card bento-large reveal">
+          <div class="bento-top">
+            <span class="feature-icon"><svg class="i"><use href="#i-scan"/></svg></span>
+            <span class="tag">Vision engine</span>
+          </div>
+          <h3>Chart vision that sees structure, not just pixels</h3>
+          <p>Candle geometry is reconstructed from your image, then scored against trend, momentum, and market structure. Every signal is explainable.</p>
+          <div class="bento-visual vision-visual">
+            <div class="vision-chart">
+              <canvas id="featureChart" aria-label="Annotated chart example"></canvas>
+              <span class="vision-box vbox-1"></span>
+              <span class="vision-box vbox-2"></span>
+              <div class="vision-label vlabel-1">Engulfing</div>
+              <div class="vision-label vlabel-2">Breakout</div>
+            </div>
+            <div class="vision-legend">
+              <span><i class="dot up"></i> Detected candles</span>
+              <span><i class="dot line"></i> Trend model</span>
+              <span><i class="dot zone"></i> Key level</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card reveal reveal-delay-1">
+          <div class="bento-top">
+            <span class="feature-icon violet"><svg class="i"><use href="#i-candles"/></svg></span>
+            <span class="tag">Pattern library</span>
+          </div>
+          <h3>14 formations, one clear read</h3>
+          <p>Engulfing, hammers, stars, soldiers, pins, harami, inside bars, and more — detected with context, not in isolation.</p>
+          <div class="pattern-cloud">
+            <span class="pattern-chip up">Bullish engulfing</span>
+            <span class="pattern-chip down">Shooting star</span>
+            <span class="pattern-chip up">Hammer</span>
+            <span class="pattern-chip down">Evening star</span>
+            <span class="pattern-chip">Doji</span>
+            <span class="pattern-chip up">Morning star</span>
+            <span class="pattern-chip down">Dark cloud</span>
+          </div>
+        </article>
+
+        <article class="bento-card reveal reveal-delay-2">
+          <div class="bento-top">
+            <span class="feature-icon amber"><svg class="i"><use href="#i-shield"/></svg></span>
+            <span class="tag">Risk engine</span>
+          </div>
+          <h3>Every signal has a downside</h3>
+          <p>ATR-aware stops, realistic targets, R:R checks, and position sizing based on <em>your</em> account and risk tolerance.</p>
+          <div class="risk-bars">
+            <div class="risk-bar"><span>Risk</span><i class="bar-down" data-width-v="26"></i><b>1.0%</b></div>
+            <div class="risk-bar"><span>Target</span><i class="bar-up" data-width-v="62"></i><b>2.4R</b></div>
+          </div>
+        </article>
+
+        <article class="bento-card reveal">
+          <div class="bento-top">
+            <span class="feature-icon blue"><svg class="i"><use href="#i-clock"/></svg></span>
+            <span class="tag">Timing</span>
+          </div>
+          <h3>When to enter. When to leave.</h3>
+          <p>Entry windows and exit times are aligned to your timeframe and holding style — scalp, intraday, or swing.</p>
+          <div class="clock-visual">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="50" r="44" class="clock-ring" />
+              <circle cx="50" cy="50" r="44" class="clock-progress" />
+              <path d="M50 50V26M50 50l16 10" />
+              <circle cx="50" cy="50" r="3" class="clock-dot" />
+            </svg>
+            <div class="clock-meta"><strong>90 min</strong><span>estimated hold</span></div>
+          </div>
+        </article>
+
+        <article class="bento-card reveal reveal-delay-1">
+          <div class="bento-top">
+            <span class="feature-icon green"><svg class="i"><use href="#i-book"/></svg></span>
+            <span class="tag">Signal journal</span>
+          </div>
+          <h3>Your record, made visible</h3>
+          <p>Every analysis is saved. Mark outcomes, review your history, and see your real tracked performance over time.</p>
+          <div class="journal-visual">
+            <div class="journal-row"><span class="mini-badge up">UP</span><span>EURUSD</span><b class="win">+2.4R</b></div>
+            <div class="journal-row"><span class="mini-badge down">DN</span><span>BTCUSD</span><b class="loss">−1.0R</b></div>
+            <div class="journal-row"><span class="mini-badge up">UP</span><span>XAUUSD</span><b class="win">+1.8R</b></div>
+          </div>
+        </article>
+
+        <article class="bento-card reveal reveal-delay-2">
+          <div class="bento-top">
+            <span class="feature-icon cyan"><svg class="i"><use href="#i-layers"/></svg></span>
+            <span class="tag">Confluence</span>
+          </div>
+          <h3>One number you can interrogate</h3>
+          <p>Confidence isn't a black box. Open any signal to see the weights behind it, plus a classic MA-cross, RSI, and volume rule check that can agree, disagree, or stay neutral.</p>
+          <div class="confluence-visual">
+            <div class="conf-row"><span>Trend</span><i data-width-v="88"><b></b></i><em>+22</em></div>
+            <div class="conf-row"><span>Momentum</span><i data-width-v="64"><b></b></i><em>+14</em></div>
+            <div class="conf-row"><span>Patterns</span><i data-width-v="42"><b></b></i><em>+9</em></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── LIVE DEMO ───────────────────────── -->
+  <section class="section demo-section" id="demo">
+    <div class="demo-bg-grid"></div>
+    <div class="container demo-inner">
+      <div class="demo-copy">
+        <div class="section-eyebrow reveal"><span></span> Live engine demo</div>
+        <h2 class="section-title reveal">See what the engine <span class="text-gradient">sees.</span></h2>
+        <p class="section-sub reveal">Pick a sample chart and watch SignalLens reconstruct the candles, score the context, and build a complete trade plan. This runs the real analysis engine in your browser.</p>
+
+        <ul class="demo-points reveal">
+          <li>
+            <span class="demo-point-icon"><svg class="i"><use href="#i-scan"/></svg></span>
+            <div><strong>Real image analysis</strong><span>Candles are detected from the rendered screenshot, not hard-coded.</span></div>
+          </li>
+          <li>
+            <span class="demo-point-icon"><svg class="i"><use href="#i-shield"/></svg></span>
+            <div><strong>Risk-first output</strong><span>Every direction comes with a stop, a target, and a "don't take it" warning when conditions conflict.</span></div>
+          </li>
+          <li>
+            <span class="demo-point-icon"><svg class="i"><use href="#i-lock"/></svg></span>
+            <div><strong>Private by default</strong><span>Screenshots are processed locally. Nothing is uploaded unless you enable the optional vision API.</span></div>
+          </li>
+        </ul>
+
+        <div class="demo-actions reveal">
+          <a href="app.html#analyze" class="btn btn-primary">Open the full analyzer <svg class="i"><use href="#i-arrow"/></svg></a>
+          <span class="demo-hint">No sign-up. Samples included.</span>
+        </div>
+      </div>
+
+      <div class="demo-panel-wrap reveal reveal-delay-1">
+        <div class="demo-panel">
+          <div class="demo-toolbar">
+            <div class="window-dots"><span></span><span></span><span></span></div>
+            <div class="demo-tabs" role="tablist" aria-label="Sample chart type">
+              <button class="demo-tab active" data-sample="bull" role="tab" aria-selected="true">Bullish</button>
+              <button class="demo-tab" data-sample="bear" role="tab" aria-selected="false">Bearish</button>
+              <button class="demo-tab" data-sample="chop" role="tab" aria-selected="false">Choppy</button>
+            </div>
+            <span class="demo-live"><span class="status-dot"></span> Live</span>
+          </div>
+
+          <div class="demo-canvas-wrap">
+            <canvas id="demoChart" aria-label="Sample chart analysis"></canvas>
+            <div class="demo-scanline" id="demoScan"></div>
+            <div class="demo-overlay" id="demoOverlay">
+              <span class="scan-chip"><svg class="i"><use href="#i-scan"/></svg> Analyzing candles…</span>
+            </div>
+          </div>
+
+          <div class="demo-result" id="demoResult">
+            <div class="demo-result-top">
+              <div class="demo-signal">
+                <span class="badge badge-up badge-lg" id="demoDirection"><svg class="i"><use href="#i-trending"/></svg> UP</span>
+                <div><strong id="demoSymbol">EURUSD · 15m</strong><span id="demoRead">Bullish structure with momentum confirmation</span></div>
+              </div>
+              <div class="demo-conf">
+                <strong id="demoConfidence">87%</strong>
+                <span>confidence</span>
+              </div>
+            </div>
+            <div class="demo-metrics">
+              <div><span>Entry</span><strong id="demoEntry">14:45</strong></div>
+              <div><span>Close</span><strong id="demoClose">16:15</strong></div>
+              <div><span>Stop</span><strong id="demoStop">−1.2%</strong></div>
+              <div><span>Target</span><strong id="demoTarget">+2.9%</strong></div>
+            </div>
+            <div class="demo-foot">
+              <span id="demoNote">Sample analysis · not financial advice</span>
+              <a href="app.html#analyze">Analyze yours <svg class="i"><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── STATS ───────────────────────── -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-band reveal">
+        <div class="stat-item">
+          <strong><span data-count="26" data-suffix="">0</span></strong>
+          <span>crypto markets</span>
+        </div>
+        <div class="stat-item">
+          <strong><span data-count="20">0</span><i>+</i></strong>
+          <span>FX and metals markets</span>
+        </div>
+        <div class="stat-item">
+          <strong><span data-count="7" data-suffix="">0</span></strong>
+          <span>indicator families</span>
+        </div>
+        <div class="stat-item">
+          <strong><span data-count="100" data-suffix="%">0</span></strong>
+          <span>browser-local analysis</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── METHODOLOGY ───────────────────────── -->
+  <section class="section method-section" id="method">
+    <div class="container method-inner">
+      <div class="method-copy">
+        <div class="section-eyebrow reveal"><span></span> Our methodology</div>
+        <h2 class="section-title reveal">Built for decisions,<br class="br-lg" /> not <span class="text-gradient">promises.</span></h2>
+        <p class="section-sub reveal">A confident signal is worthless without honest context. SignalLens shows you the evidence, the risk, and the conditions where the trade should be skipped.</p>
+
+        <div class="method-list">
+          <div class="method-item reveal">
+            <span class="method-check"><svg class="i"><use href="#i-check"/></svg></span>
+            <div><h3>Confluence over gut feel</h3><p>Trend, momentum, patterns, and key levels must agree. Conflicting evidence lowers confidence instead of forcing a call.</p></div>
+          </div>
+          <div class="method-item reveal reveal-delay-1">
+            <span class="method-check"><svg class="i"><use href="#i-check"/></svg></span>
+            <div><h3>Risk before reward</h3><p>Stops are placed from market structure and volatility, never at arbitrary distances. If the math doesn't work, the engine says wait.</p></div>
+          </div>
+          <div class="method-item reveal reveal-delay-2">
+            <span class="method-check"><svg class="i"><use href="#i-check"/></svg></span>
+            <div><h3>Confidence, calibrated</h3><p>Every score is a blend of confluence strength and historical agreement on the chart you uploaded. It is an estimate — not a guarantee.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="method-panel reveal">
+        <div class="method-panel-head">
+          <span class="tag">Read this before you trade</span>
+          <h3>No system can promise 100% accuracy.</h3>
+        </div>
+        <p>Markets are probabilistic. Any analysis — human or AI — can be wrong, especially around news events, thin liquidity, and sudden volatility. SignalLens is a decision-support tool, not financial advice.</p>
+        <div class="method-rule">
+          <span>01</span>
+          <p>Never risk more than you can afford to lose. Default sizing is capped at <strong>1% per trade</strong>.</p>
+        </div>
+        <div class="method-rule">
+          <span>02</span>
+          <p>Always use a stop-loss. A signal without a predefined exit is a guess.</p>
+        </div>
+        <div class="method-rule">
+          <span>03</span>
+          <p>Treat confidence as a ranking tool, not a probability of profit. Past chart patterns do not repeat exactly.</p>
+        </div>
+        <a href="app.html#analyze" class="btn btn-glass btn-block">Analyze responsibly <svg class="i"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── PRINCIPLES ───────────────────────── -->
+  <section class="section testimonials-section" id="principles">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-eyebrow reveal"><span></span> Design principles</div>
+        <h2 class="section-title reveal">Less screen time.<br class="br-lg" /> More <span class="text-gradient">clarity.</span></h2>
+        <p class="section-sub reveal">This is a local-first workspace, not a subscription product. These are the constraints it is built around.</p>
+      </div>
+
+      <div class="testimonial-grid">
+        <article class="testimonial-card reveal">
+          <div class="quote-mark">01</div>
+          <p><strong>Your journal stays on your device.</strong> Signals, notes, screenshots, and outcomes live in this browser's storage. There is no SignalLens account and no server-side journal.</p>
+        </article>
+        <article class="testimonial-card reveal reveal-delay-1">
+          <div class="quote-mark">02</div>
+          <p><strong>Evidence before conviction.</strong> Trend, momentum, formations, levels, and classic rules are shown separately. When they disagree, the engine can return WAIT instead of forcing a direction.</p>
+        </article>
+        <article class="testimonial-card reveal reveal-delay-2">
+          <div class="quote-mark">03</div>
+          <p><strong>Outcomes are manual and honest.</strong> You mark wins, losses, and break-evens yourself. The performance page never turns unverified results into a marketing claim.</p>
+        </article>
+      </div>
+      <p class="illustrative-note">No customer testimonials or performance claims are shown because this build has no verified user base.</p>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── ACCESS ───────────────────────── -->
+  <section class="section pricing-section" id="access">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-eyebrow reveal"><span></span> Access</div>
+        <h2 class="section-title reveal">Free and local.<br class="br-lg" /> No account <span class="text-gradient">required.</span></h2>
+        <p class="section-sub reveal">The workspace is a static app. There is no paid plan, trial, checkout, or login in this build.</p>
+      </div>
+
+      <div class="pricing-grid access-grid">
+        <article class="price-card price-card-featured reveal">
+          <div class="price-head">
+            <h3>Local workspace</h3>
+            <p>Every feature in this build, running in your browser.</p>
+          </div>
+          <div class="price"><strong>Free</strong><span class="per">to use</span></div>
+          <a href="app.html#analyze" class="btn btn-primary btn-block">Open workspace <svg class="i"><use href="#i-arrow"/></svg></a>
+          <ul class="price-features">
+            <li><svg class="i"><use href="#i-check"/></svg> Screenshot analysis and trade plans</li>
+            <li><svg class="i"><use href="#i-check"/></svg> Live crypto, FX, and metals rule checks</li>
+            <li><svg class="i"><use href="#i-check"/></svg> Journal, outcomes, and performance tracking</li>
+            <li><svg class="i"><use href="#i-check"/></svg> Backup import/export and print reports</li>
+            <li><svg class="i"><use href="#i-check"/></svg> Optional AI review with your own key</li>
+          </ul>
+        </article>
+      </div>
+      <p class="pricing-note">No payment is collected. Optional AI review sends a request to your chosen provider and may incur that provider's charges.</p>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── FAQ ───────────────────────── -->
+  <section class="section faq-section" id="faq">
+    <div class="container faq-inner">
+      <div class="faq-copy">
+        <div class="section-eyebrow reveal"><span></span> FAQ</div>
+        <h2 class="section-title reveal">Questions,<br class="br-lg" /> answered <span class="text-gradient">honestly.</span></h2>
+        <p class="section-sub reveal">Still unsure? The analyzer includes a detailed methodology panel with every signal.</p>
+        <a href="app.html#analyze" class="btn btn-glass reveal">Try a sample analysis <svg class="i"><use href="#i-arrow"/></svg></a>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">
+            <span>How accurate is the AI analysis?</span>
+            <svg class="i"><use href="#i-chevron"/></svg>
+          </button>
+          <div class="faq-a"><p>No system can guarantee accuracy, and you should be skeptical of any that claims to. SignalLens produces a confidence score based on how many independent factors agree, plus historical agreement on the specific chart you uploaded. Use it as structured, explainable decision support — not a promise of profit.</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">
+            <span>What chart platforms are supported?</span>
+            <svg class="i"><use href="#i-chevron"/></svg>
+          </button>
+          <div class="faq-a"><p>Any screenshot with clearly visible candlesticks works — TradingView, MetaTrader 4/5, cTrader, Binance, Bybit, and most broker terminals. Solid-body candles on a clean chart give the best extraction. You can choose the detected color palette manually if your theme is unusual.</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">
+            <span>Are my screenshots uploaded anywhere?</span>
+            <svg class="i"><use href="#i-chevron"/></svg>
+          </button>
+          <div class="faq-a"><p>In this build, no. Images are processed entirely in your browser and stored in local storage only when you save a signal. The optional AI-vision feature in Settings is the only path that sends an image to a third party, and it is off by default.</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">
+            <span>How are entry and closing times calculated?</span>
+            <svg class="i"><use href="#i-chevron"/></svg>
+          </button>
+          <div class="faq-a"><p>The engine aligns the recommended entry with the next candle open for the timeframe you select, then adds a holding period based on your style: 3 candles for scalp, 6 for intraday, and 12 for swing. You'll see both exact times and the estimated hold duration.</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">
+            <span>What does the WAIT signal mean?</span>
+            <svg class="i"><use href="#i-chevron"/></svg>
+          </button>
+          <div class="faq-a"><p>It means the evidence conflicts or the setup is mid-range with poor reward-to-risk. Rather than force a direction, the engine tells you what would need to change to make the trade valid. Skipping low-quality setups is part of risk management.</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">
+            <span>Can I track whether the signals work?</span>
+            <svg class="i"><use href="#i-chevron"/></svg>
+          </button>
+          <div class="faq-a"><p>Yes. Every saved analysis becomes a journal entry. Mark it as a win, loss, or breakeven as the trade resolves, and the Performance page calculates your tracked win rate, average R, equity curve, and streaks — excluding sample data.</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">
+            <span>Is this financial advice?</span>
+            <svg class="i"><use href="#i-chevron"/></svg>
+          </button>
+          <div class="faq-a"><p>No. SignalLens is an educational analysis tool. Markets involve substantial risk of loss. You are solely responsible for your decisions, position sizing, and risk management. Never trade with money you cannot afford to lose.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── FINAL CTA ───────────────────────── -->
+  <section class="section final-cta-section">
+    <div class="container">
+      <div class="final-cta reveal">
+        <div class="final-cta-grid"></div>
+        <div class="final-cta-orb"></div>
+        <div class="final-cta-content">
+          <span class="pill"><span class="pill-dot"></span> Free to try · no card</span>
+          <h2>Your next setup is one<br /> screenshot away.</h2>
+          <p>Upload a chart. Read the evidence. Trade the plan — or skip it.</p>
+          <div class="hero-cta">
+            <a href="app.html#analyze" class="btn btn-primary btn-lg">Open the analyzer <svg class="i"><use href="#i-arrow"/></svg></a>
+            <a href="#demo" class="btn btn-glass btn-lg">See a sample first</a>
+          </div>
+          <span class="final-cta-note">SignalLens does not guarantee profits. Always manage your risk.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M10 18.5V12M10 10v-1.5M10 21v1" />
+            <rect x="7" y="12" width="6" height="6" rx="1.5" />
+            <path d="M22 20V11M22 9V7.5M22 23v1.5" />
+            <rect x="19" y="9.5" width="6" height="8.5" rx="1.5" />
+          </svg>
+        </span>
+        <span class="brand-name">Signal<span>Lens</span></span>
+      </a>
+      <p>Local chart intelligence for traders who want a clearer read — and a plan for being wrong.</p>
+    </div>
+
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="app.html#analyze">Chart analyzer</a>
+        <a href="app.html#signals">Signal journal</a>
+        <a href="app.html#performance">Performance</a>
+        <a href="#access">Access</a>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <a href="#how">How it works</a>
+        <a href="#method">Methodology</a>
+        <a href="#faq">FAQ</a>
+        <a href="#demo">Live demo</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="terms.html">Terms of service</a>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="risk.html">Risk disclosure</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <span>© 2026 SignalLens. Built as a local-first, source-available workspace.</span>
+    <span class="footer-disclaimer">Trading involves substantial risk of loss. SignalLens provides technical analysis, not financial advice, and cannot guarantee profitable trades.</span>
+  </div>
+</footer>
+
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+<script src="assets/js/core.js" defer></script>
+<script src="assets/js/engine.js" defer></script>
+<script src="assets/js/signals.js" defer></script>
+<script src="assets/js/vision.js" defer></script>
+<script src="assets/js/chart.js" defer></script>
+<script src="assets/js/landing.js" defer></script>
+</body>
+</html>

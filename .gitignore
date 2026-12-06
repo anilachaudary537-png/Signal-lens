@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+signallens-backup-*.json
+.env
+.DS_Store
+node_modules/
